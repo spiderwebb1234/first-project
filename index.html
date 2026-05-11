@@ -1,0 +1,128 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>GymTrack</title>
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <div id="app">
+    <header>
+      <div class="header-left">
+        <h1>GymTrack</h1>
+        <span id="current-date"></span>
+      </div>
+      <div class="header-right">
+        <div class="streak-badge" id="streak-badge">
+          <span class="streak-fire">🔥</span>
+          <span id="streak-count">0</span>
+          <span class="streak-label">wk streak</span>
+        </div>
+      </div>
+    </header>
+
+    <nav class="tab-nav">
+      <button class="tab-btn active" data-tab="today">Today</button>
+      <button class="tab-btn" data-tab="week">This Week</button>
+      <button class="tab-btn" data-tab="history">History</button>
+    </nav>
+
+    <!-- TODAY TAB -->
+    <div id="tab-today" class="tab-content active">
+      <div class="workout-card" id="workout-card">
+        <div class="workout-type-badge" id="workout-type-badge"></div>
+        <h2 id="workout-name"></h2>
+        <p class="workout-tip" id="workout-tip"></p>
+
+        <div class="muscle-groups" id="muscle-groups"></div>
+
+        <div class="exercises-section">
+          <h3>Recommended Exercises</h3>
+          <ul class="exercise-list" id="exercise-list"></ul>
+        </div>
+
+        <div class="cardio-section" id="cardio-section" style="display:none">
+          <h3>Cardio / Fat Burn</h3>
+          <p id="cardio-text"></p>
+        </div>
+      </div>
+
+      <div class="checkin-section">
+        <div id="already-checked-in" style="display:none" class="checked-in-banner">
+          <span>✓</span> Checked in today!
+        </div>
+        <button id="checkin-btn" class="checkin-btn">
+          Check In
+        </button>
+        <p class="checkin-sub" id="checkin-sub">Log today's gym visit</p>
+      </div>
+
+      <div class="weekly-goal-card">
+        <div class="goal-header">
+          <span>Weekly Goal</span>
+          <span id="goal-fraction"></span>
+        </div>
+        <div class="goal-bar">
+          <div class="goal-bar-fill" id="goal-bar-fill"></div>
+        </div>
+        <div class="goal-days" id="goal-days"></div>
+      </div>
+    </div>
+
+    <!-- WEEK TAB -->
+    <div id="tab-week" class="tab-content">
+      <div class="week-stats">
+        <div class="stat-card">
+          <div class="stat-number" id="week-visits">0</div>
+          <div class="stat-label">Visits this week</div>
+        </div>
+        <div class="stat-card">
+          <div class="stat-number" id="week-goal-display">3</div>
+          <div class="stat-label">Weekly goal</div>
+        </div>
+        <div class="stat-card">
+          <div class="stat-number" id="total-visits">0</div>
+          <div class="stat-label">All time visits</div>
+        </div>
+      </div>
+
+      <div class="week-grid-card">
+        <h3>This Week's Sessions</h3>
+        <div class="week-grid" id="week-grid"></div>
+      </div>
+
+      <div class="goal-setting-card">
+        <h3>Weekly Goal</h3>
+        <div class="goal-buttons" id="goal-buttons">
+          <button class="goal-btn" data-goal="2">2x</button>
+          <button class="goal-btn" data-goal="3">3x</button>
+          <button class="goal-btn" data-goal="4">4x</button>
+          <button class="goal-btn" data-goal="5">5x</button>
+          <button class="goal-btn" data-goal="6">6x</button>
+        </div>
+      </div>
+
+      <div class="split-setting-card">
+        <h3>Training Split</h3>
+        <div class="split-options" id="split-options">
+          <button class="split-btn" data-split="ppl">Push / Pull / Legs</button>
+          <button class="split-btn" data-split="upper_lower">Upper / Lower</button>
+          <button class="split-btn" data-split="full_body">Full Body</button>
+        </div>
+      </div>
+    </div>
+
+    <!-- HISTORY TAB -->
+    <div id="tab-history" class="tab-content">
+      <div id="history-list" class="history-list"></div>
+      <div id="history-empty" class="empty-state">
+        <p>No visits logged yet.</p>
+        <p>Check in after your first workout!</p>
+      </div>
+    </div>
+  </div>
+
+  <script src="app.js"></script>
+</body>
+</html>
